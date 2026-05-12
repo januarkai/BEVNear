@@ -1,0 +1,113 @@
+experiment:
+  name: yolo26s_multitask_track1
+  description: Track 1 parity setup with detection, drivable-area segmentation, and lane-line segmentation. Geometry remains separate.
+runtime:
+  device: cuda
+  amp: true
+  seed: 42
+model:
+  provider: external_yolo26
+  variant: yolo26s
+  checkpoint: weights/yolo26s.pt
+  feature_channels: [128, 256, 512]
+  segmentation_hidden_channels: 128
+  geometry_head:
+    enabled: false
+    output_dim: 4
+  allow_mock_detection: false  # real detection loss via YOLO11 built-in criterion
+training:
+  optimizer: adamw
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  batch_size: 8
+  num_workers: 4
+  gradient_clip_norm: 5.0
+  validation_interval: 1
+  log_interval: 100  # log running-average loss every N batches
+  seg_oversample_factor: 10  # upsample mask-containing train samples ~10x to densify gradient signal
+  phases:
+    - name: backbone_warm_start
+      enabled: true
+      epochs: 5
+      image_size: [640, 640]
+      learning_rate: 0.0005
+      freeze_backbone: false
+      tasks:
+        detection: true
+        drivable_area: true
+        lane_lines: true
+        geometry: false
+    - name: detection_road_lane
+      enabled: true
+      epochs: 60
+      image_size: [640, 640]
+      learning_rate: 0.0003
+      freeze_backbone: false
+      tasks:
+        detection: true
+        drivable_area: true
+        lane_lines: true
+        geometry: false
+    - name: domain_finetune
+      enabled: true
+      epochs: 20
+      image_size: [640, 640]
+      learning_rate: 0.00015
+      freeze_backbone: false
+      tasks:
+        detection: true
+        drivable_area: true
+        lane_lines: true
+        geometry: false
+    - name: geometry_head
+      enabled: false
+      epochs: 15
+      image_size: [640, 640]
+      learning_rate: 0.0001
+      freeze_backbone: false
+      tasks:
+        detection: true
+        drivable_area: true
+        lane_lines: true
+        geometry: true
+    - name: joint_finetune
+      enabled: true
+      epochs: 10
+      image_size: [640, 640]
+      learning_rate: 0.00008
+      freeze_backbone: false
+      tasks:
+        detection: true
+        drivable_area: true
+        lane_lines: true
+        geometry: false
+    - name: speed_recovery
+      enabled: true
+      epochs: 10
+      image_size: [576, 576]
+      learning_rate: 0.00006
+      freeze_backbone: false
+      tasks:
+        detection: true
+        drivable_area: true
+        lane_lines: true
+        geometry: false
+losses:
+  detection: 1.0
+  drivable_area: 1.0
+  lane_lines: 2.0
+  geometry: 0.4
+dataset: config/datasets/kaggle_bdd100k_multitask.yaml
+output_dir: output/runs/yolo26s_multitask
+wandb:
+  enabled: true
+  project: yolo26-multitask
+  entity: null       # set to your W&B username or team, or leave null
+  run_name: null     # auto-generated from experiment name + run_id if null
+  tags: [bdd100k, yolo11s, multitask]
+visualization:
+  enabled: true
+  split: train       # use train split so GT masks are visible
+  mask_only: true    # skip samples that have no GT mask labels
+  interval: 5        # save images every N global epochs
+  num_samples: 16    # number of mask-containing images to overlay per checkpoint

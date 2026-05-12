@@ -1,0 +1,68 @@
+% ============================================================
+% Section IV Tables — LaTeX Code
+% ============================================================
+
+% TABLE IV: Object-Level Classification Metrics
+\begin{table}[t]
+\caption{Object-Level Classification Metrics (100,000 Predictions / 10,000 Scenarios)}
+\label{tab:classification-metrics}
+\centering
+\begin{tabular}{lcc}
+\hline
+\textbf{Metric} & \textbf{Rule-Based SSM} & \textbf{Stochastic MC-SSM} \\
+                & \textit{(baseline)}     & \textit{(proposed)} \\
+\hline
+Accuracy        & 0.500 & \textbf{0.709} \\
+Precision       & 0.500 & \textbf{0.796} \\
+Recall          & 1.000 & 0.562 \\
+F1 Score        & 0.667 & 0.659 \\
+FPR             & 1.000 & \textbf{0.144} \\
+\hline
+TP              & 50,000 & \textbf{28,091} \\
+TN              &      0 & \textbf{42,813} \\
+FP              & 50,000 & \textbf{7,187}  \\
+FN              &      0 & \textbf{21,909} \\
+\hline
+\end{tabular}
+\end{table}
+
+
+% TABLE V: Probabilistic and Temporal Quality Metrics
+\begin{table}[t]
+\caption{Probabilistic and Temporal Quality Metrics}
+\label{tab:prob-temporal-metrics}
+\centering
+\begin{tabular}{lcc}
+\hline
+\textbf{Metric} & \textbf{Rule-Based SSM} & \textbf{Stochastic MC-SSM} \\
+                & \textit{(baseline)}     & \textit{(proposed)} \\
+\hline
+Brier Score $\downarrow$          & 0.332 & \textbf{0.257} \\
+AUROC $\uparrow$                  & 0.783 & 0.774 \\
+Mean $t$-IoU $\uparrow$           & 0.382 & 0.139 \\
+Mean Detection Time (s) $\uparrow$ & 0.000 & $\mathbf{-1.913 \pm 0.315}$ \\
+\hline
+\end{tabular}
+\end{table}
+
+
+% TABLE VI: Per-Class Conflict Type Accuracy
+\begin{table}[t]
+\caption{Per-Class Conflict Type Accuracy}
+\label{tab:per-class-accuracy}
+\centering
+\begin{tabular}{lcc}
+\hline
+\textbf{Conflict Type} & \textbf{Rule-Based SSM} & \textbf{Stochastic MC-SSM} \\
+                       & \textit{(baseline)}     & \textit{(proposed)} \\
+\hline
+Rear-End        & 61.0\% & 42.8\% \\
+Lane-Change     & 74.4\% &  7.4\% \\
+Cut-Off         & 32.3\% &  8.8\% \\
+Broadside       & \textbf{100.0\%} & \textbf{100.0\%} \\
+Right-of-Way    &  0.0\% &  0.0\% \\
+\hline
+\textbf{Global Type Accuracy} & 0.535 & 0.403 \\
+\hline
+\end{tabular}
+\end{table}

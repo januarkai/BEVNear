@@ -1,0 +1,55 @@
+name: public_multitask_road
+description: Public road-scene training mix using BDD100K for detection, drivable area, and lane masks, with optional CULane lane-only augmentation.
+train_manifest: dataset/manifests/public_train.jsonl
+val_manifest: dataset/manifests/public_val.jsonl
+test_manifest: dataset/manifests/public_test.jsonl
+image:
+  default_size: [640, 640]
+  normalization:
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+labels:
+  detection_classes:
+    - car
+    - bus
+    - truck
+    - motorcycle
+    - bicycle
+  drivable_area:
+    classes: 1
+    positive_value: 255
+  lane_lines:
+    classes: 1
+    positive_value: 255
+geometry:
+  enabled: false
+  keys:
+    - horizon_line
+    - vertical_vp
+public_sources:
+  bdd100k:
+    enabled: true
+    root: dataset/public/bdd100k
+    images:
+      train: images/100k/train
+      val: images/100k/val
+      test: images/100k/test
+    detection_annotations:
+      train: labels/det_20/det_train.json
+      val: labels/det_20/det_val.json
+      test: null
+    drivable_masks:
+      train: labels/drivable/masks/train
+      val: labels/drivable/masks/val
+      test: null
+    lane_masks:
+      train: labels/lane/masks/train
+      val: labels/lane/masks/val
+      test: null
+  culane:
+    enabled: false
+    root: dataset/public/culane
+    split_lists:
+      train: list/train_gt.txt
+      val: list/val_gt.txt
+      test: null

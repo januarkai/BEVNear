@@ -1,0 +1,84 @@
+# ─── Datasets ────────────────────────────────────────────────────────────────
+Simulator/Dataset/*.csv
+Simulator/Results/
+bev_yolo26/dataset/public/bdd100k/
+bev_yolo26/dataset/public/bdd100k_kaggle/
+bev_yolo26/dataset/public/nexar/
+bev_yolo26/dataset/generated_masks/
+bev_yolo26/dataset/manifests/
+
+# ─── Model weights & checkpoints ─────────────────────────────────────────────
+*.pt
+*.pth
+*.bin
+*.onnx
+*.weights
+*.safetensors
+# TensorFlow checkpoints
+*.ckpt
+*.ckpt.index
+*.ckpt.meta
+*.data-*-of-*
+checkpoint
+# Archives containing models
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# ─── Video files ──────────────────────────────────────────────────────────────
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# ─── Pipeline output ──────────────────────────────────────────────────────────
+bev_yolo26/output/
+bev/output/
+
+# ─── WandB ───────────────────────────────────────────────────────────────────
+wandb/
+
+# ─── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ─── Virtual environments ─────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+
+# ─── Jupyter ──────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ─── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ─── Editors ──────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ─── Large annotation / output JSONL files ────────────────────────────────────
+# Pipeline track outputs
+*.tracks.jsonl
+# Keep small annotation labels but exclude generated BDD100K annotation dumps
+previous/
+bev_yolo26/visualization/
+
+# ─── Large images (generated/extracted frames) ────────────────────────────────
+bev_yolo26/dataset/public/nexar/extracted/
+annotation_tool/frames_cache/

@@ -1,0 +1,8 @@
+PyYAML>=6.0
+numpy>=1.26
+Pillow>=10.0
+tqdm>=4.66
+torch>=2.3
+torchvision>=0.18
+ultralytics>=8.3.0
+wandb>=0.17

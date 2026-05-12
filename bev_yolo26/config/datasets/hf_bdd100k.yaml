@@ -1,0 +1,32 @@
+# HuggingFace BDD100K dataset configuration
+# Source  : https://huggingface.co/datasets/dgural/bdd100k  (dgural/bdd100k)
+# Download: src/download_hf_bdd100k.py
+#
+# NOTE: This dataset has NO segmentation masks (drivable area / lane lines).
+# It provides detections + weather / timeofday / scene attribute labels.
+# Use the Kaggle config (kaggle_bdd100k_multitask.yaml) for multi-task training.
+
+name: hf_bdd100k
+source: huggingface
+dataset_id: dgural/bdd100k
+
+splits:
+  train:
+    manifest: dataset/manifests/hf_bdd100k_train.jsonl
+    # val / test splits do not exist in this HF dataset
+
+images:
+  root: dataset/public/bdd100k_hf/images
+
+segmentation:
+  drivable_area: false   # not available
+  lane_lines: false      # not available
+
+attributes:
+  weather: true          # sunny / rainy / foggy / snowy / overcast / partly cloudy / clear
+  timeofday: true        # daytime / dawn/dusk / night / undefined
+  scene: true            # highway / residential / city street / parking lot / undefined / tunnel
+
+detection:
+  enabled: true
+  num_classes: 10        # BDD100K standard detection classes
